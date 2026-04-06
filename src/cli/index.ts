@@ -1,9 +1,7 @@
-#!/usr/bin/env node
 import { Command } from 'commander';
 import { startCapture } from '../core/strategy-engine.js';
 import { startMcpServer } from '../mcp/server.js';
 import { formatIncidents } from '../core/context-builder.js';
-import { getLatestIncidents } from '../core/incident-processor.js';
 import { log, error } from '../utils/logger.js';
 
 const program = new Command();
@@ -27,8 +25,7 @@ program
         if (format === 'json') {
           process.stdout.write(JSON.stringify(incident) + '\n');
         } else {
-          const incidents = getLatestIncidents();
-          process.stdout.write(formatIncidents(incidents) + '\n');
+          process.stdout.write(formatIncidents([incident]) + '\n');
         }
       });
 

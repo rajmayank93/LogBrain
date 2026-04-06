@@ -26,11 +26,13 @@ export async function getProcessInfo(port: number): Promise<ProcessInfo | null> 
   if (!pid) return null;
 
   try {
-    const { stdout } = await exec(`ps -p ${pid} -o comm=`);
+    // -o command= gives the full argv[0] + args, not the truncated comm name
+    const { stdout } = await exec(`ps -p ${pid} -o command=`);
     const command = stdout.trim();
-    const type = command.includes('node') ? 'node'
-      : command.includes('python') ? 'python'
-      : command.includes('java') ? 'java'
+    const lower = command.toLowerCase();
+    const type = lower.includes('node') ? 'node'
+      : lower.includes('python') ? 'python'
+      : lower.includes('java') ? 'java'
       : 'unknown';
 
     return { pid, port, type, command };

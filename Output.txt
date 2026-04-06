@@ -1,0 +1,53 @@
+[logbrain] Starting capture on port 19600...
+[logbrain] Detected process: PID=12897, type=node, command=node --require /var/folders/7p/ys5m_5g50731gpkjd3n67r9h0000gp/T/logbrain-hook-11815.cjs /tmp/logbrain-test/server.js
+[logbrain] Signal receiver listening on 127.0.0.1:19237
+[logbrain] Hook script written to /var/folders/7p/ys5m_5g50731gpkjd3n67r9h0000gp/T/logbrain-hook-12897.cjs
+[logbrain] To hook your process, restart it with: node --require /var/folders/7p/ys5m_5g50731gpkjd3n67r9h0000gp/T/logbrain-hook-12897.cjs <your-script>
+[logbrain] (LogBrain cannot inject into an already-running process without restart)
+[logbrain] Monitoring PID 12897 (node) on port 19600
+[logbrain] Press Ctrl+C to stop
+## Incident inc_1775496592275_1
+- Score: 70
+- Time: 2026-04-06T17:29:52.271Z
+- Resolved: false
+
+### Signals
+- **ERROR_LOG** (process-hook) at 2026-04-06T17:29:52.271Z
+  > Database connection failed: ECONNREFUSED 127.0.0.1:5432
+## Incident inc_1775496592588_2
+- Score: 85
+- Time: 2026-04-06T17:29:52.587Z
+- Resolved: false
+
+### Signals
+- **UNHANDLED_REJECTION** (process-hook) at 2026-04-06T17:29:52.587Z
+  > User not found in database
+  ```
+Error: User not found in database
+    at fetchUser (/private/tmp/logbrain-test/server.js:21:13)
+    at Server.<anonymous> (/private/tmp/logbrain-test/server.js:23:5)
+    at Server.emit (node:events:519:28)
+    at parserOnIncoming (node:_http_server:1150:12)
+  ```
+## Incident inc_1775496592911_3
+- Score: 70
+- Time: 2026-04-06T17:29:52.909Z
+- Resolved: false
+
+### Signals
+- **ERROR_LOG** (process-hook) at 2026-04-06T17:29:52.909Z
+  > Repeated error: cache miss on key user:session
+## Incident inc_1775496593584_4
+- Score: 100
+- Time: 2026-04-06T17:29:53.581Z
+- Resolved: false
+
+### Signals
+- **UNCAUGHT_EXCEPTION** (process-hook) at 2026-04-06T17:29:53.581Z
+  > Uncaught: null pointer in request handler
+  ```
+Error: Uncaught: null pointer in request handler
+    at Timeout._onTimeout (/private/tmp/logbrain-test/server.js:33:13)
+    at listOnTimeout (node:internal/timers:594:17)
+    at process.processTimers (node:internal/timers:529:7)
+  ```

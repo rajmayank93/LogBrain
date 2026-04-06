@@ -2,7 +2,25 @@
   "permissions": {
     "allow": [
       "Bash(npm run:*)",
-      "Bash(git config:*)"
+      "Bash(git config:*)",
+      "Bash(npm i:*)",
+      "Bash(find node_modules/@modelcontextprotocol/sdk -name *.d.ts)",
+      "Bash(node dist/cli/index.js --help)",
+      "Bash(node dist/cli.js --help)",
+      "Bash(chmod +x dist/cli.js)",
+      "Bash(./dist/cli.js --help)",
+      "Bash(./dist/cli.js capture:*)",
+      "Bash(./dist/cli.js mcp:*)",
+      "Bash(echo \"exit: $?\")",
+      "Bash(npm link:*)",
+      "Bash(logbrain --version)",
+      "Bash(logbrain --help)",
+      "Bash(xargs kill:*)"
+    ],
+    "additionalDirectories": [
+      "/tmp/logbrain-test",
+      "/private/tmp/logbrain-test",
+      "/Users/mayank.gupta/Documents/LogBrain/LogBrain/examples/demo-server"
     ]
   }
 }
